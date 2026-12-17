@@ -123,10 +123,31 @@ body{
 .navbar-links{
     gap: 32px;
 }
+.navbar-links a::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom:-5px;
+    width: 0;
+    height: 2px;
+    background-color: #7c3aed;
+    transition: width 0.3s ease-in-out;
+} 
+.navbar-links a:hover::before , .navbar-links a.active::before{
+    width: 100%;    
+}
+.navbar-links a.active{
+    color: #7c3aed;
+}
+
 .navbar-links a{
-    position: relative;
+    transition: color 0.3s ease-in-out;
+    position:relative;
     color: #333;
     text-decoration: none;
+ }
+ .navbar-links a:hover{
+    color: #8D51FF;
  }
  .navbar-content ul{
     margin: 0 48px 0 0;
@@ -204,6 +225,10 @@ body{
     margin-bottom:16px;
     font-size: 18px;
     font-weight: 700;
+    transition: transform 0.2s ease-in-out;
+}
+.hero-btn:hover{
+    transform: scale(1.03);
 }
 .hero-btn-rounded{
     border: 2px solid #d1d5db;
@@ -404,8 +429,20 @@ body{
     color: #9054ff;
     border: 2px solid #9054ff;
     line-height: 24px;
+    transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
 }
-
+.reviews-more:hover{
+    background-color: #7c3aed;
+    color: white;
+}
+.reviews-list .reviews-more{
+    background-color: #7c3aed;
+    color: white;
+}
+.reviews-list .reviews-more:hover{
+    background-color: white;
+    color: #7c3aed;
+}
 /* Products */
 
 .products-grid{
@@ -485,6 +522,10 @@ body{
     border-radius: 8px;
     color: white;
     text-decoration: none;
+    transition: background-color 0.2s ease-in-out;
+}
+.footer-icon:hover{
+    background-color: #7c3aed;
 }
 .footer-col h3{
     font-size: 18px;
@@ -502,6 +543,10 @@ body{
 .footer-links a{
     color: #9ca3af;
     text-decoration: none;
+    transition: color 0.2s ease-in-out;
+}
+.footer-links a:hover{
+    color: white;
 }
 .footer-bottom{
     border-top: 1px solid #1f2937;
@@ -523,4 +568,13 @@ body{
     display: block;
     height: 16px;
 
+}
+
+/* Hovers */
+.features-grid-cards, .products-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.features-grid-cards:hover, .products-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0,0,0,.1);
 }
